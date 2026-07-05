@@ -55,4 +55,11 @@ async def status(ctx):
     embed.add_field(name="Android Downloads", value=downloads_info, inline=False)
     await ctx.respond(embed=embed, ephemeral=True)
 
+@bot.event
+async def on_message(message: discord.Message):
+    if message.author == bot.user:
+        return
+    if str(message.channel.id) in os.getenv('channel').split(','):
+        await message.author.ban(delete_message_seconds=1 * 60 * 24, reason="You are not allowed to send messages in this channel.")
+        
 bot.run(os.getenv('TOKEN'))
